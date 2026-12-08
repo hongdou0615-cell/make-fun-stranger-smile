@@ -1,7 +1,15 @@
-import os
+"""Make a stranger smile: write one warm sentence to /output/entry.txt."""
 
-SENTENCE = "Thank you for smiling at a stranger today — you have no idea how far that one smile just travelled."
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(SENTENCE + "\n")
+LINE = "Thank you for smiling at a stranger today — you have no idea how far that one smile just travelled."
+
+
+def main():
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LINE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
